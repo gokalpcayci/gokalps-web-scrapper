@@ -1,0 +1,91 @@
+# Configuration for Hightower Advisors website
+# https://hightoweradvisors.com
+
+name: hightower
+base_url: https://hightoweradvisors.com
+
+# Rate limiting to be polite
+rate_limit:
+  delay_seconds: 2
+  max_concurrent: 1
+
+pages:
+  # News section
+  news:
+    url: /news.html
+    list_selector: ".blog-index-posts > div"
+    wait_for: ".blog-index-posts"
+    
+    pagination:
+      type: numbered
+      selector: "[aria-label='pagination navigation'] [aria-label*='page']"
+      next_selector: "[aria-label='Go to next page']"
+      max_pages: 25
+    
+    article:
+      title: "h1"
+      body: ".blog-post-body .body-text"
+      author: ".blog-post-header .body-text p"
+      date: ".blog-post-header .body-text p"
+      tags: ".blog-post-header h2"
+      images: "img[src*='blogs.hightower'], .blog-post-body img"
+
+  # Insights section
+  insights:
+    url: /insights.html
+    list_selector: ".blog-index-posts > div"
+    wait_for: ".blog-index-posts"
+    
+    pagination:
+      type: numbered
+      selector: "[aria-label='pagination navigation'] [aria-label*='page']"
+      next_selector: "[aria-label='Go to next page']"
+      max_pages: 25
+    
+    article:
+      title: "h1"
+      body: ".blog-post-body .body-text"
+      author: ".blog-post-header .body-text p"
+      date: ".blog-post-header .body-text p"
+      tags: ".blog-post-header h2"
+      images: "img[src*='blogs.hightower'], .blog-post-body img"
+
+  # Well-th Blog (Wealth Insights)
+  wellth_blog:
+    url: /well-th-blog.html
+    list_selector: ".blog-index-posts > div"
+    wait_for: ".blog-index-posts"
+    
+    pagination:
+      type: numbered
+      selector: "[aria-label='pagination navigation'] [aria-label*='page']"
+      next_selector: "[aria-label='Go to next page']"
+      max_pages: 56
+    
+    article:
+      title: "h1"
+      body: ".blog-post-body .body-text"
+      author: ".blog-post-header .body-text p"
+      date: ".blog-post-header .body-text p"
+      tags: ".blog-post-header h2"
+      images: "img[src*='blogs.hightower'], .blog-post-body img, img[src*='wp-content']"
+
+  # Investment Solutions page (single page, not a blog listing)
+  investment_solutions:
+    url: /investment-solutions.html
+    # For single pages, use a selector that matches the main content
+    list_selector: "main, .main-content, body"
+    wait_for: "h1"
+    
+    pagination:
+      type: numbered
+      max_pages: 1  # Single page, no pagination
+    
+    article:
+      title: "h1"
+      body: "main, .content, body > div"
+      author: null
+      date: null
+      tags: "h2, h3"
+      # Get all meaningful images (team photos, icons, etc.)
+      images: "img:not([src*='logo']):not([alt*='Logo'])"
